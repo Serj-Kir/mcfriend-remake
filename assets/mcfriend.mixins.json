@@ -19,7 +19,8 @@
 		"ItemAgeAccess",
 		"ServerLevelToWindow",
 		"SpawnNearBorya",
-		"DespawnNearBorya"
+		"DespawnNearBorya",
+		"BoryaNoTrample"
 	],
 	"injectors": {
 		"defaultRequire": 1
