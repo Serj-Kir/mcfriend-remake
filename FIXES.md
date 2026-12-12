@@ -7,7 +7,7 @@
 
 С благодарностью заимствовано из форка
 [MrGlany/myfriend-Borya-reborn](https://github.com/MrGlany/myfriend-Borya-reborn)
-(автор — MrGlany / senddaysleep, разрешение с подписью в README):
+(автор — MrGlany, разрешение с подписью в README):
 
 - `f5b4d04` — инвертированное предупреждение о полном мешке и устаревшие
   запросы разгрузки (`task/Инвентарь`, `task/Разгрузиться`).
