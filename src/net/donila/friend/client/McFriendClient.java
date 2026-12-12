@@ -29,7 +29,6 @@ import net.donila.friend.client.wheel.WheelScreen;
 import net.donila.friend.client.ВерстакПризрак;
 import net.donila.friend.client.КамераПовтора;
 import net.donila.friend.client.МирЗагруженКлиент;
-import net.donila.friend.client.ПроверкаКлиент;
 import net.donila.friend.debug.BoxReport;
 import net.donila.friend.debug.ChiselMode;
 import net.donila.friend.debug.HoldKeys;
@@ -132,12 +131,22 @@ implements ClientModInitializer {
         }
         SkillsScreen.клавиша = openSkills = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.skills", InputUtil.Type.KEYSYM, 75, "category.mcfriend"));
         WheelScreen.клавиша = openWheel = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.wheel", InputUtil.Type.KEYSYM, 82, "category.mcfriend"));
-        ПроверкаКлиент.register();
+        // Сцены «Проверка*» не попадают в релизный JAR (см. build.gradle),
+        // поэтому зовём их через отражение и только в dev-окружении:
+        // прямой вызов класса, которого нет в JAR, уронил бы старт игры.
+        if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+            try {
+                Class.forName("net.donila.friend.client.ПроверкаКлиент").getMethod("register").invoke(null);
+            }
+            catch (ReflectiveOperationException | LinkageError ignored) {
+            }
+        }
         КомандыКлиента.register();
         openMark = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.mark", InputUtil.Type.KEYSYM, 66, "category.mcfriend"));
         lowGraphicsKey = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.low_graphics", InputUtil.Type.KEYSYM, 71, "category.mcfriend"));
         revealSkillsKey = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.reveal_skills", InputUtil.Type.KEYSYM, 80, "category.mcfriend"));
         ОкноБориКлиент.register();
+        RescueMarkerHud.register();
         ClientPlayNetworking.registerGlobalReceiver(net.donila.friend.skills.НавыкиСеть.Зеркало.TYPE, (payload, context) -> context.client().execute(() -> WorldSkills.принятьЗеркало(payload.тег())));
         WorldSkills.ОТПРАВКА = (что, арг) -> {
             if (ClientPlayNetworking.canSend(net.donila.friend.skills.НавыкиСеть.Действие.TYPE)) {
@@ -176,6 +185,7 @@ implements ClientModInitializer {
             }
         }));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            SkillsScreen.шахтуСразу = false;
             PathDebugRenderer.forget();
             RouteDebugRenderer.forget();
             BoxRenderer.forget();

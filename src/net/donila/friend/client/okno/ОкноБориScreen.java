@@ -789,6 +789,7 @@ implements ScreenHandlerProvider<ОкноБори> {
             this.menu.onClosed((PlayerEntity)this.client.player);
         }
         кукла = null;
+        состояние = null;
         МирКопия.ОН.очистить();
         СуществаВОкне.очистить();
         КамераБори.закрыть();
