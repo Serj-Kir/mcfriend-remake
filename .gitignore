@@ -62,3 +62,9 @@ publish/*.jar
 neoforge/run/
 forge/run/
 mc1165/run/
+# Порт 1.20.1 Fabric (отдельный Loom-проект)
+/mc1201/build/
+/mc1201/run/
+/mc12111/build/
+/mc12111/run/
+/mc1165/build/

@@ -1,0 +1,35 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.donila.friend.build;
+
+import net.donila.friend.skills.OpenSkills;
+
+public final class BuildSkills {
+    public static final String ВЕТКА = "build";
+    public static final String СТРОИТЕЛЬ = "oak_log";
+    public static final String СКОРОСТЬ = "bricks";
+    public static final String САМ = "iron_pickaxe";
+    public static final String СКЛАД = "chest";
+    public static final int[] ПОРЯДОК = new int[]{0, 1, 2, 3, 4};
+
+    private BuildSkills() {
+    }
+
+    public static boolean есть(String id) {
+        return OpenSkills.открыт(ВЕТКА, id);
+    }
+
+    public static boolean сам() {
+        return BuildSkills.есть(САМ);
+    }
+
+    public static boolean скорость() {
+        return BuildSkills.есть(СКОРОСТЬ);
+    }
+
+    public static boolean склад() {
+        return BuildSkills.есть(СКЛАД);
+    }
+}
+

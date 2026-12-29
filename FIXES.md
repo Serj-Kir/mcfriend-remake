@@ -1918,3 +1918,20 @@ JAR пока невозможна: в репозитории нет `build.gradl
 Логика правок проверена на чтение; баланс скобок и синтаксис всех изменённых
 файлов проверены `javac`. Полная типизация не проверялась — проверьте сборку
 в своём окружении.
+
+## Порт Fabric 1.20.1 (mc1201)
+
+- Создан отдельный Loom-проект `mc1201/` (MC 1.20.1, Yarn `1.20.1+build.10`,
+  Fabric API `0.92.2+1.20.1`, Java 17). Исходники перенесены с 1.21.1 и
+  адаптированы под API 1.20.1: сеть `FabricPacket`/`PacketType`, `DrawContext`/
+  спрайты, NBT предметов, `SimpleInventoryAccess`, `GameEvent` без
+  `RegistryEntry`, `EntityDimensions`/`EntityType.Builder.setDimensions`,
+  `EntityAttributeModifier` на `String`/`UUID`, `StatusEffect`, телепорт
+  `teleport(ServerWorld, ...)`, `World.getEntitiesByType` с wildcard,
+  `NbtIo.writeCompressed(File)`, замены отсутствующих звуков/атрибутов/тегов,
+  снятие Java-21-конструкций (`MatchException`, квалифицированные `case`).
+- Шейдер `okno_mir` получил `attributes` для 1.20.1; добавлен `pack.mcmeta`
+  с `pack_format: 15` и `LICENSE_mcfriend`.
+- Проверено: `../gradlew build` — BUILD SUCCESSFUL; `unzip -t` — OK, 763 класса;
+  запуск на Fabric-сервере 1.20.1 (fabric-loader 0.16.14 + fabric-api 0.92.2):
+  мод загрузился, мир стартовал, миксины применились без ошибок.

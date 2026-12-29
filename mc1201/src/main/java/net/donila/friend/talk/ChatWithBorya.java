@@ -1,0 +1,75 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.donila.friend.talk;
+
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.donila.friend.McFriend;
+import net.donila.friend.entity.BoryaEntity;
+import net.donila.friend.mind.Llm;
+import net.donila.friend.mind.Settings;
+import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.Box;
+
+public final class ChatWithBorya {
+    private static final Map<UUID, Long> ПОСЛЕДНИЙ = new ConcurrentHashMap<UUID, Long>();
+    private static final String СИСТЕМА = "Ты — Боря, добрый пушистый кот из Minecraft-мода. Ты живёшь рядом с игроком, помогаешь по шахте, грядкам и зверям, немного боишься темноты, но храбрый. Отвечай коротко, по-русски, одной-двумя фразами (до 140 символов), тепло и по-дружески. Не используй переводы строк и не добавляй пояснений.";
+
+    private ChatWithBorya() {
+    }
+
+    public static void register() {
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ПОСЛЕДНИЙ.remove(handler.getPlayer().getUuid()));
+        ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {
+            Settings s = Settings.get();
+            if (!(s.enabled && s.boryaAi && s.настроен())) {
+                return;
+            }
+            String текст = message.getContent().getString().trim();
+            if (текст.isEmpty() || текст.startsWith("/")) {
+                return;
+            }
+            long сейчас = System.currentTimeMillis();
+            Long было = ПОСЛЕДНИЙ.get(sender.getUuid());
+            if (было != null && сейчас - было < (long)Math.max(2, s.aiPauseSeconds) * 1000L) {
+                return;
+            }
+            ServerWorld мир = sender.getServerWorld();
+            List<BoryaEntity> список = мир.getEntitiesByClass(BoryaEntity.class, new Box(sender.getBlockPos()).expand(Math.max(4.0, s.hearingRange)), з -> з.isAlive() && !з.вОбмороке() && !з.isSleeping());
+            if (список.isEmpty()) {
+                return;
+            }
+            список.removeIf(з -> !з.мой((PlayerEntity)sender));
+            if (список.isEmpty()) {
+                return;
+            }
+            BoryaEntity боря = (BoryaEntity)список.get(0);
+            for (BoryaEntity з2 : список) {
+                if (!(з2.distanceTo((Entity)sender) < боря.distanceTo((Entity)sender))) continue;
+                боря = з2;
+            }
+            ПОСЛЕДНИЙ.put(sender.getUuid(), сейчас);
+            BoryaEntity цель = боря;
+            String реплика = "Игрок " + sender.getName().getString() + " говорит: " + текст;
+            Llm.спросить(СИСТЕМА, реплика, ответ -> мир.getServer().execute(() -> {
+                String коротко = ответ.replace('\n', ' ').replace('\r', ' ');
+                if (коротко.length() > 160) {
+                    коротко = коротко.substring(0, 160);
+                }
+                цель.bubble().сказать(коротко, "спокойно", ChatWithBorya.class);
+                McFriend.LOGGER.info("Боря: ответил на чат: {}", коротко);
+            }), ошибка -> мир.getServer().execute(() -> {
+                ПОСЛЕДНИЙ.remove(sender.getUuid());
+                McFriend.LOGGER.info("Боря: не смог ответить в чат — {}", ошибка.toString());
+            }));
+        });
+    }
+}
+
