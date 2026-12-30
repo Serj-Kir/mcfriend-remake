@@ -11,7 +11,7 @@ cd mc12111
 ./gradlew build
 ```
 
-Готовый JAR: `build/libs/mcfriend-1.21.11-1.5.36.jar`.
+Готовый JAR: `build/libs/mcfriend-1.21.11-1.6.0.jar`.
 Проверка: `unzip -t` — OK, 769 классов, `fabric.mod.json` с
 `minecraft: 1.21.11` и entrypoint'ами, 18 common + 2 client миксина,
 `pack.mcmeta` для 1.21.11 (`pack_format: 75`, `min_format: [75,0]`,

@@ -10,7 +10,7 @@ cd mc1201
 ../gradlew build
 ```
 
-Готовый JAR: `build/libs/mcfriend-1.20.1-1.5.36.jar`.
+Готовый JAR: `build/libs/mcfriend-1.20.1-1.6.0.jar`.
 Проверка: `unzip -t`, 763 класса, `pack.mcmeta` (`pack_format: 15`),
 `fabric.mod.json` с `minecraft: 1.20.1`, `LICENSE_mcfriend`, refmap миксинов.
 

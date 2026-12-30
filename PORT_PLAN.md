@@ -14,24 +14,24 @@
 
 ## Текущее состояние
 
-- **Fabric 1.21.1** — эталонная рабочая сборка (`build/libs/mcfriend-1.5.36.jar`).
+- **Fabric 1.21.1** — эталонная рабочая сборка (`build/libs/mcfriend-1.6.0.jar`).
 - **NeoForge 1.21.1** — отдельный подпроект `neoforge/`, собирается из
-  remap-байткода (`neoforge/build/libs/mcfriend-neoforge-1.5.36.jar`).
+  remap-байткода (`neoforge/build/libs/mcfriend-neoforge-1.6.0.jar`).
 - **Forge 1.21.1** — отдельный подпроект `forge/`, тот же подход
-  (`forge/build/libs/mcfriend-forge-1.5.36.jar`).
+  (`forge/build/libs/mcfriend-forge-1.6.0.jar`).
 - **Fabric 1.20.1** — отдельный подпроект `mc1201/`, собирается
-  (`mc1201/build/libs/mcfriend-1.20.1-1.5.36.jar`, 763 класса) и проверен
+  (`mc1201/build/libs/mcfriend-1.20.1-1.6.0.jar`, 763 класса) и проверен
   запуском на настоящем Fabric-сервере 1.20.1 (логин, загрузка мода и мира без
   ошибок миксинов).
 - **Fabric 1.21.11** — отдельный подпроект `mc12111/` (Loom 1.15.5, Gradle
   9.3.1, MC 1.21.11, Yarn `1.21.11+build.6`, Fabric API `0.141.4+1.21.11`),
-  собирается (`mc12111/build/libs/mcfriend-1.21.11-1.5.36.jar`, 769 классов) и
+  собирается (`mc12111/build/libs/mcfriend-1.21.11-1.6.0.jar`, 769 классов) и
   проверен запуском на настоящем Fabric-сервере 1.21.11 (fabric-loader 0.20.1 +
   Fabric API 0.141.4, Java 21): мод загрузился, мир стартовал (`Done`), миксины
   применились без ошибок. Клиентские подсистемы частично упрощены/заглушены
   (3D-камера окна, FBO-эффекты, `ModelHeads`) — см. `mc12111/README.md`.
 - **1.16.5** — бэкпорт `mc1165/` собирается (`../gradlew build` —
-  BUILD SUCCESSFUL, `mc1165/build/libs/mcfriend-1.16.5-1.0.0-1.16.5.jar`,
+  BUILD SUCCESSFUL, `mc1165/build/libs/mcfriend-1.16.5-1.6.0.jar`,
   779 классов) и проверен запуском на Fabric-сервере 1.16.5 (fabric-loader
   0.16.14 + Fabric API 0.42.0+1.16, Java 21): мир стартовал, миксины
   применились. Клиентские/отладочные подсистемы частично заглушены — см.
