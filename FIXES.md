@@ -1935,3 +1935,22 @@ JAR пока невозможна: в репозитории нет `build.gradl
 - Проверено: `../gradlew build` — BUILD SUCCESSFUL; `unzip -t` — OK, 763 класса;
   запуск на Fabric-сервере 1.20.1 (fabric-loader 0.16.14 + fabric-api 0.92.2):
   мод загрузился, мир стартовал, миксины применились без ошибок.
+
+## Порт Fabric 1.16.5 (mc1165)
+
+- `mc1165/` доведён до сборки: `../gradlew build` — BUILD SUCCESSFUL,
+  `mcfriend-1.16.5-1.0.0-1.16.5.jar`, 779 классов, `pack.mcmeta` format 6,
+  refmap `mcfriend-1.16.5-refmap.json`. Компиляция на Java 21 (в коде `record`
+  и квалифицированные enum-константы в `switch`).
+- Добавлены слой совместимости (`net.donila.friend.compat`: `Текст`, `Registries`,
+  `Мир`, `Урон`, `Коробка`, `Вектор`, `Точка`, `Стек`, `Спавн`, `Матем`,
+  `Профиль`, `Схема`/`ЗаписиТрекера`, `Игрок`, `Луч`, `НовыеБлоки/Предметы/
+  Существа/Звуки/Чары`), шимы `net.minecraft.*`/`net.fabricmc.*`, хуки
+  `ServerChatHook`, `LivingEntityEventsHook`, `GoalSelectorAccess`.
+- Исправлено по результатам серверного запуска: зависимость Fabric API в
+  `fabric.mod.json` (`"fabric": "*"` для 1.16.5) и цель `SpawnNearBorya`
+  (6-аргументный `SpawnHelper.spawnEntitiesInChunk(..., Chunk, BlockPos, ...)`).
+- Проверено: JAR `unzip -t` OK; запуск на Fabric-сервере 1.16.5
+  (fabric-loader 0.16.14 + Fabric API 0.42.0+1.16, Java 21) — `Done`, без
+  ошибок миксинов и тика мира. Клиентские/отладочные подсистемы частично
+  заглушены (описано в `mc1165/README.md`).
