@@ -1,0 +1,48 @@
+plugins {
+    id 'fabric-loom' version '1.15.5'
+}
+
+version = '1.5.36'
+group = 'net.donila'
+
+base {
+    archivesName = 'mcfriend-1.21.11'
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.11"
+    mappings "net.fabricmc:yarn:1.21.11+build.6:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.20.1"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.4+1.21.11"
+}
+
+sourceSets {
+    main {
+        java { srcDirs = ['src'] }
+        resources { srcDirs = ['assets'] }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs += ['-Xmaxerrs', '3000']
+}
+
+tasks.named('jar') {
+    exclude 'net/donila/friend/debug/Проверка*'
+    exclude 'net/donila/friend/debug/ЗаписьСцены*'
+    exclude 'net/donila/friend/client/ПроверкаКлиент*'
+}

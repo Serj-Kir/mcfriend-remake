@@ -1954,3 +1954,26 @@ JAR пока невозможна: в репозитории нет `build.gradl
   (fabric-loader 0.16.14 + Fabric API 0.42.0+1.16, Java 21) — `Done`, без
   ошибок миксинов и тика мира. Клиентские/отладочные подсистемы частично
   заглушены (описано в `mc1165/README.md`).
+
+## Порт Fabric 1.21.11 (mc12111)
+
+- Создан отдельный Loom-проект `mc12111/` (Loom 1.15.5, Gradle 9.3.1,
+  MC 1.21.11, Yarn `1.21.11+build.6`, Fabric Loader 0.20.1, Fabric API
+  `0.141.4+1.21.11`): `./gradlew build` — BUILD SUCCESSFUL,
+  `mcfriend-1.21.11-1.5.36.jar`, 769 классов, `unzip -t` OK.
+- Добавлены compat-хелперы `ApiCompat`, `ClientCompat`, `GuiPose`,
+  `ItemCompat`, `NbtCompat`, `PersistentCompat`, `TrackedCompat`,
+  `RecordingVertexConsumer`; переименования `getEntityWorld`/`getEntityPos`,
+  item-компоненты вместо удалённых классов инструментов/брони, render-state
+  API для рендереров, `Matrix3x2fStack`/`RenderPipelines` для GUI.
+- Исправлено по результатам серверного запуска: в 1.21.11 `Item.Settings`
+  требует `registryKey` (`ItemCompat.settings(id)` для всех предметов),
+  дескрипторы миксинов `ServerLevelToWindow`, `BiomeForced`, `ChunkBlockChange`,
+  формат `pack.mcmeta` (`pack_format: 75` + `min_format`/`max_format`/
+  `supported_formats`).
+- Упрощения: `КамераБори` заменена на fallback `InventoryScreen.drawEntity`,
+  FBO-эффекты в экранах сведены к обычной отрисовке, клиентский миксин
+  `ModelHeads` не перенесён (описано в `mc12111/README.md`).
+- Проверено: запуск на Fabric-сервере 1.21.11 (fabric-loader 0.20.1 + Fabric
+  API 0.141.4+1.21.11, Java 21) — `Done`, без ошибок миксинов и pack metadata.
+  Клиентская часть в игре не тестировалась.

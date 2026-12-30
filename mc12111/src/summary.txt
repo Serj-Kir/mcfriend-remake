@@ -1,0 +1,37 @@
+Summary for remapped-named2.jar
+Decompiled with CFR 0.152
+
+
+net.donila.friend.task.Sleep
+----------------------------
+
+end(net.donila.friend.entity.BoryaEntity )
+  Unable to fully structure code
+
+
+net.donila.friend.task.ЗапасБлоков
+----------------------------
+
+найтиМесто(net.minecraft.server.world.ServerWorld net.donila.friend.entity.BoryaEntity net.donila.friend.home.HomeMemory$Дом net.minecraft.util.math.BlockPos )
+  Unable to fully structure code
+
+
+net.donila.friend.task.Foe
+----------------------------
+
+уТебя(net.donila.friend.entity.BoryaEntity )
+  Unable to fully structure code
+
+
+net.donila.friend.task.Поесть
+----------------------------
+
+обходить(net.donila.friend.entity.BoryaEntity net.minecraft.server.world.ServerWorld long )
+  Unable to fully structure code
+
+
+net.donila.friend.entity.BoryaEntity
+----------------------------
+
+уДомаПроверить()
+  Unable to fully structure code
